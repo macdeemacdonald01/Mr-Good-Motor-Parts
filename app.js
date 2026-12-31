@@ -201,3 +201,62 @@ if (year) year.textContent = new Date().getFullYear();
 renderCategories();
 renderProducts();
 renderCart();
+
+const searchInput = document.getElementById("searchInput");
+
+if (searchInput) {
+  const dropdown = document.createElement("div");
+  dropdown.id = "searchSuggestions";
+
+  dropdown.style.cssText = `
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    color: #222;
+    z-index: 999;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+  `;
+
+  const wrapper = searchInput.parentElement;
+  wrapper.style.position = "relative";
+  wrapper.appendChild(dropdown);
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (!query) {
+      dropdown.style.display = "none";
+      return;
+    }
+
+    const matches = productTypes.filter(name =>
+      name.toLowerCase().includes(query)
+    );
+
+    dropdown.innerHTML = matches.length
+      ? matches.map(name => `
+          <div class="search-suggestion"
+            style="padding:12px;cursor:pointer;border-bottom:1px solid #eee;">
+            ${name}
+          </div>
+        `).join("")
+      : `<div style="padding:12px;">No matching product types</div>`;
+
+    dropdown.style.display = "block";
+
+    dropdown.querySelectorAll(".search-suggestion")
+      .forEach(item => {
+        item.addEventListener("click", () => {
+          searchInput.value = item.textContent.trim();
+          dropdown.style.display = "none";
+          searchProducts();
+        });
+      });
+  });
+}
