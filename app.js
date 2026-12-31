@@ -25,7 +25,10 @@ const productTypes = [
 let cart = [];
 let activeCategory = "";
 
-const money = n => "₦" + Number(n).toLocaleString("en-NG");
+const money = n => "$" + Number(n).toLocaleString("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
 
 function renderProducts(list = products) {
   const grid = document.getElementById("productGrid");
