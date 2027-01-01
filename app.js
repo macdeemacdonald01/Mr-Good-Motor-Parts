@@ -76,9 +76,19 @@ function renderProducts(list = products) {
           <p class="fitment">${p.fit || ""}</p>
           <div class="product-bottom">
             <span class="price">${money(p.price)}</span>
-            <button class="add-button" data-add="${p.id}">
-              Add +
-            </button>
+            ${(() => {
+  const item = cart.find(x => x.id === p.id);
+
+  return item
+    ? `<div class="quantity-control">
+        <button class="qty-minus" data-minus="${p.id}">−</button>
+        <span>${item.qty}</span>
+        <button class="qty-plus" data-plus="${p.id}">+</button>
+      </div>`
+    : `<button class="add-button" data-add="${p.id}">Add to Cart</button>`;
+})()}
+              
+        
           </div>
         </div>
       </article>
@@ -86,8 +96,25 @@ function renderProducts(list = products) {
   }
 
   grid.querySelectorAll("[data-add]").forEach(button => {
-    button.onclick = () => addToCart(Number(button.dataset.add));
-  });
+  button.onclick = () => {
+    addToCart(Number(button.dataset.add));
+    renderProducts(list);
+  };
+});
+
+grid.querySelectorAll("[data-plus]").forEach(button => {
+  button.onclick = () => {
+    changeQuantity(Number(button.dataset.plus), 1);
+    renderProducts(list);
+  };
+});
+
+grid.querySelectorAll("[data-minus]").forEach(button => {
+  button.onclick = () => {
+    changeQuantity(Number(button.dataset.minus), -1);
+    renderProducts(list);
+  };
+});
 
   const count = document.getElementById("resultCount");
   if (count) count.textContent = `${list.length} items`;
