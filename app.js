@@ -1,5 +1,31 @@
 
-const products = [];
+
+const products = [
+  {id: 1, name: "Wheel Hub GK3", category: "Wheel Parts", price: 35},
+  {id: 2, name: "Cab Cleaner", category: "Cleaning Products", price: 2},
+  {id: 3, name: "Fleetline ATF", category: "Lubricants", price: 80},
+  {id: 4, name: "Runx Allion Bubble", category: "Accessories", price: 4},
+  {id: 5, name: "Toyota Pump", category: "Fuel Pumps", price: 7},
+  {id: 6, name: "Sheen Spray", category: "Cleaning Products", price: 3.5},
+  {id: 7, name: "Toyota Motor Oil", category: "Lubricants", price: 8},
+  {id: 8, name: "Stanley SAE 90", category: "Lubricants", price: 50},
+  {id: 9, name: "Stanley ATF Type A", category: "Lubricants", price: 50},
+  {id: 10, name: "Stanley SAE 50", category: "Lubricants", price: 85},
+  {id: 11, name: "Syntrol ATF CVT", category: "Lubricants", price: 45},
+  {id: 12, name: "Bosch Fuel Pump", category: "Fuel Pumps", price: 7},
+  {id: 13, name: "Rika Fuel Pump", category: "Fuel Pumps", price: 7},
+  {id: 14, name: "Quick Start", category: "Accessories", price: 2},
+  {id: 15, name: "Stanley Oil", category: "Lubricants", price: 83},
+  {id: 16, name: "Stanley Gear Oil", category: "Lubricants", price: 50},
+  {id: 17, name: "Stanley ATF", category: "Lubricants", price: 50},
+  {id: 18, name: "Syntrol CVT", category: "Lubricants", price: 45},
+  {id: 19, name: "Plugs (per box)", category: "Spark Plugs", price: 6, priceLabel: "From $6"},
+  {id: 20, name: "Nissan 14mm", category: "Spark Plugs", price: 15},
+  {id: 21, name: "Toyota 14mm", category: "Spark Plugs", price: 15},
+  {id: 22, name: "Toyota 16mm", category: "Spark Plugs", price: 15},
+  {id: 23, name: "High Pressure", category: "Accessories", price: 7}
+];
+
 
 const productTypes = [
   "Wheel hub bearing",
